@@ -1,0 +1,400 @@
+[
+    {
+        "id": "1",
+        "name": "Indian Institute of Technology Bombay",
+        "location": "Mumbai",
+        "state": "Maharashtra",
+        "lat": 19.1334,
+        "lon": 72.9133,
+        "course": "Engineering",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "JEE Advanced"
+        ],
+        "branches": [
+            {
+                "branch_name": "Computer Science Engineering",
+                "fees": 250000,
+                "placements": {
+                    "average_package": 2500000,
+                    "highest_package": 15000000
+                },
+                "cutoff": 65
+            },
+            {
+                "branch_name": "Electrical Engineering",
+                "fees": 250000,
+                "placements": {
+                    "average_package": 2100000,
+                    "highest_package": 8000000
+                },
+                "cutoff": 280
+            }
+        ]
+    },
+    {
+        "id": "2",
+        "name": "National Institute of Technology Trichy",
+        "location": "Tiruchirappalli",
+        "state": "Tamil Nadu",
+        "lat": 10.7626,
+        "lon": 78.8153,
+        "course": "Engineering",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "JEE Main"
+        ],
+        "branches": [
+            {
+                "branch_name": "Computer Science Engineering",
+                "fees": 170000,
+                "placements": {
+                    "average_package": 2000000,
+                    "highest_package": 4500000
+                },
+                "cutoff": 900
+            }
+        ]
+    },
+    {
+        "id": "3",
+        "name": "Osmania University (OUCE)",
+        "location": "Hyderabad",
+        "state": "Telangana",
+        "lat": 17.4138,
+        "lon": 78.5288,
+        "course": "Engineering",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "TS EAMCET"
+        ],
+        "branches": [
+            {
+                "branch_name": "Computer Science Engineering",
+                "fees": 35000,
+                "placements": {
+                    "average_package": 900000,
+                    "highest_package": 2200000
+                },
+                "cutoff": 1200
+            },
+            {
+                "branch_name": "Electronics & Communication",
+                "fees": 35000,
+                "placements": {
+                    "average_package": 750000,
+                    "highest_package": 1600000
+                },
+                "cutoff": 2500
+            }
+        ]
+    },
+    {
+        "id": "4",
+        "name": "Chaitanya Bharathi Institute of Technology (CBIT)",
+        "location": "Hyderabad",
+        "state": "Telangana",
+        "lat": 17.3917,
+        "lon": 78.3188,
+        "course": "Engineering",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "TS EAMCET",
+            "JEE Main"
+        ],
+        "branches": [
+            {
+                "branch_name": "Information Technology",
+                "fees": 140000,
+                "placements": {
+                    "average_package": 700000,
+                    "highest_package": 4100000
+                },
+                "cutoff": 3500
+            }
+        ]
+    },
+    {
+        "id": "5",
+        "name": "JNTU College of Engineering",
+        "location": "Kakinada",
+        "state": "Andhra Pradesh",
+        "lat": 16.9796,
+        "lon": 82.2471,
+        "course": "Engineering",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "AP EAPCET"
+        ],
+        "branches": [
+            {
+                "branch_name": "Computer Science Engineering",
+                "fees": 40000,
+                "placements": {
+                    "average_package": 800000,
+                    "highest_package": 1800000
+                },
+                "cutoff": 1500
+            }
+        ]
+    },
+    {
+        "id": "6",
+        "name": "Andhra University College of Engineering",
+        "location": "Visakhapatnam",
+        "state": "Andhra Pradesh",
+        "lat": 17.7294,
+        "lon": 83.3188,
+        "course": "Engineering",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "AP EAPCET"
+        ],
+        "branches": [
+            {
+                "branch_name": "Mechanical Engineering",
+                "fees": 45000,
+                "placements": {
+                    "average_package": 650000,
+                    "highest_package": 1400000
+                },
+                "cutoff": 4500
+            }
+        ]
+    },
+    {
+        "id": "7",
+        "name": "All India Institute of Medical Sciences (AIIMS)",
+        "location": "New Delhi",
+        "state": "Delhi",
+        "lat": 28.5672,
+        "lon": 77.2100,
+        "course": "Medical",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "NEET UG",
+            "AIIMS"
+        ],
+        "branches": [
+            {
+                "branch_name": "MBBS",
+                "fees": 6500,
+                "placements": {
+                    "average_package": 1200000,
+                    "highest_package": 2000000
+                },
+                "cutoff": 55
+            }
+        ]
+    },
+    {
+        "id": "8",
+        "name": "Christian Medical College (CMC)",
+        "location": "Vellore",
+        "state": "Tamil Nadu",
+        "lat": 12.9238,
+        "lon": 79.1338,
+        "course": "Medical",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": false
+        },
+        "accepted_exams": [
+            "NEET UG"
+        ],
+        "branches": [
+            {
+                "branch_name": "MBBS",
+                "fees": 150000,
+                "placements": {
+                    "average_package": 900000,
+                    "highest_package": 1500000
+                },
+                "cutoff": 450
+            }
+        ]
+    },
+    {
+        "id": "9",
+        "name": "Kasturba Medical College (KMC)",
+        "location": "Manipal",
+        "state": "Karnataka",
+        "lat": 13.3525,
+        "lon": 74.7928,
+        "course": "Medical",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "NEET UG"
+        ],
+        "branches": [
+            {
+                "branch_name": "MBBS",
+                "fees": 1780000,
+                "placements": {
+                    "average_package": 800000,
+                    "highest_package": 1200000
+                },
+                "cutoff": 12000
+            }
+        ]
+    },
+    {
+        "id": "10",
+        "name": "Indian Institute of Management (IIM)",
+        "location": "Ahmedabad",
+        "state": "Gujarat",
+        "lat": 23.0315,
+        "lon": 72.5359,
+        "course": "MBA",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "CAT"
+        ],
+        "branches": [
+            {
+                "branch_name": "PGP in Management",
+                "fees": 2400000,
+                "placements": {
+                    "average_package": 3200000,
+                    "highest_package": 15000000
+                },
+                "cutoff": 99
+            }
+        ]
+    },
+    {
+        "id": "11",
+        "name": "Indian Institute of Management (IIM)",
+        "location": "Bangalore",
+        "state": "Karnataka",
+        "lat": 12.8953,
+        "lon": 77.6017,
+        "course": "MBA",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "CAT"
+        ],
+        "branches": [
+            {
+                "branch_name": "PGP in Management",
+                "fees": 2450000,
+                "placements": {
+                    "average_package": 3300000,
+                    "highest_package": 14000000
+                },
+                "cutoff": 99
+            }
+        ]
+    },
+    {
+        "id": "12",
+        "name": "Faculty of Management Studies (FMS)",
+        "location": "New Delhi",
+        "state": "Delhi",
+        "lat": 28.6853,
+        "lon": 77.2024,
+        "course": "MBA",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": false
+        },
+        "accepted_exams": [
+            "CAT"
+        ],
+        "branches": [
+            {
+                "branch_name": "MBA",
+                "fees": 192000,
+                "placements": {
+                    "average_package": 3400000,
+                    "highest_package": 6200000
+                },
+                "cutoff": 98
+            }
+        ]
+    },
+    {
+        "id": "13",
+        "name": "Xavier School of Management (XLRI)",
+        "location": "Jamshedpur",
+        "state": "Jharkhand",
+        "lat": 22.8021,
+        "lon": 86.1824,
+        "course": "MBA",
+        "facilities": {
+            "hostel": true,
+            "wifi": true,
+            "library": true,
+            "sports": true
+        },
+        "accepted_exams": [
+            "XAT",
+            "GMAT"
+        ],
+        "branches": [
+            {
+                "branch_name": "PGDM - Business Management",
+                "fees": 2400000,
+                "placements": {
+                    "average_package": 2900000,
+                    "highest_package": 11000000
+                },
+                "cutoff": 95
+            }
+        ]
+    }
+]

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatch | Find Your Perfect College</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Auth Check -->
+    <script>
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <!-- Falling books animation -->
+    <div class="floating-books">
+        <span>📘</span><span>📕</span><span>📙</span><span>📗</span><span>📓</span>
+    </div>
+
+    <div class="container glass">
+        <h1 class="title">Find Your Perfect College</h1>
+        <p class="subtitle">Enter your details to get personalized recommendations</p>
+
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="course"><i class="fas fa-graduation-cap"></i> Course *</label>
+                <select id="course" name="course" required onchange="updateExams()">
+                    <option value="" disabled selected>Select course</option>
+                    <option value="Engineering">Engineering (B.Tech / B.E.)</option>
+                    <option value="Medical">Medical (MBBS / BDS)</option>
+                    <option value="MBA">Management (MBA / PGDM)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="exam"><i class="fas fa-clipboard-list"></i> Exam *</label>
+                <select id="exam" name="exam" required>
+                    <option value="" disabled selected>First select a course...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="rank"><i class="fas fa-trophy"></i> Rank *</label>
+                <input type="number" id="rank" name="rank" placeholder="e.g. 2500" required>
+            </div>
+
+            <div class="form-group">
+                <label for="location"><i class="fas fa-location-arrow"></i> Your Location *</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="location" name="location" placeholder="City name or click target icon"
+                        required>
+                    <button type="button" id="geoBtn"
+                        style="padding: 0 15px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.5); background: rgba(99,102,241,0.1); color: #6366f1; cursor: pointer;">
+                        <i class="fas fa-crosshairs"></i>
+                    </button>
+                </div>
+                <input type="hidden" id="userLat">
+                <input type="hidden" id="userLon">
+                <small id="geoStatus"
+                    style="color: #6366f1; font-size: 0.85em; display: block; margin-top: 5px;"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="branch"><i class="fas fa-laptop-code"></i> Preferred Branch (Optional)</label>
+                <input type="text" id="branch" name="branch" placeholder="e.g. Computer Science">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-university"></i> College Type</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="collegeType" value="government" checked> Government</label>
+                    <label><input type="radio" name="collegeType" value="private"> Private</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Find Colleges <i class="fas fa-arrow-right"></i></button>
+        </form>
+
+        <p class="login-prompt">Logged in <button onclick="logout()"
+                style="background:none; border:none; color:#ef4444; font-weight:bold; cursor:pointer; text-decoration:underline;">Sign
+                out</button></p>
+    </div>
+
+    <script>
+        // Dynamic Exam Selection based on Course
+        function updateExams() {
+            const course = document.getElementById('course').value;
+            const examSelect = document.getElementById('exam');
+
+            const examsByCourse = {
+                'Engineering': ['JEE Advanced', 'JEE Main', 'TS EAMCET', 'AP EAPCET', 'COMEDK', 'BITSAT'],
+                'Medical': ['NEET UG', 'AIIMS', 'JIPMER'],
+                'MBA': ['CAT', 'MAT', 'XAT', 'SNAP', 'GMAT']
+            };
+
+            examSelect.innerHTML = '<option value="" disabled selected>Select exam</option>';
+            if (examsByCourse[course]) {
+                examsByCourse[course].forEach(exam => {
+                    const opt = document.createElement('option');
+                    opt.value = exam;
+                    opt.textContent = exam;
+                    examSelect.appendChild(opt);
+                });
+            }
+        }
+
+        // Geolocation Logic
+        const geoBtn = document.getElementById('geoBtn');
+        const locationInput = document.getElementById('location');
+        const userLatInput = document.getElementById('userLat');
+        const userLonInput = document.getElementById('userLon');
+        const geoStatus = document.getElementById('geoStatus');
+
+        geoBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                geoStatus.textContent = "Geolocation is not supported by your browser";
+                geoStatus.style.color = "#ef4444";
+                return;
+            }
+
+            geoStatus.textContent = "\u23F3 Locating you...";
+            geoStatus.style.color = "#6366f1";
+            geoBtn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    userLatInput.value = lat;
+                    userLonInput.value = lon;
+
+                    // Basic reverse geocoding mock (just setting coordinates if we dont hit a real API)
+                    locationInput.value = `📍 Coordinates: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+                    geoStatus.textContent = "\u2705 Location found!";
+                    geoStatus.style.color = "#10b981";
+                    geoBtn.disabled = false;
+                },
+                (error) => {
+                    console.error("Error getting location:", error);
+                    let msg = "Error retrieving location";
+                    if (error.code == error.PERMISSION_DENIED) msg = "Location permission denied";
+                    geoStatus.textContent = "\u274C " + msg;
+                    geoStatus.style.color = "#ef4444";
+                    geoBtn.disabled = false;
+                },
+                { timeout: 10000 }
+            );
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const sumbitBtn = e.target.querySelector('button');
+            const originalText = sumbitBtn.innerHTML;
+            sumbitBtn.innerHTML = 'Finding matches... <i class="fas fa-spinner fa-spin"></i>';
+            sumbitBtn.disabled = true;
+
+            const course = document.getElementById('course').value;
+            const exam = document.getElementById('exam').value;
+            const rank = parseInt(document.getElementById('rank').value);
+            const location = document.getElementById('location').value;
+            const branch = document.getElementById('branch').value;
+            const collegeType = document.querySelector('input[name="collegeType"]:checked').value;
+            const userLat = document.getElementById('userLat').value;
+            const userLon = document.getElementById('userLon').value;
+
+            // Map college type to a budget estimate (₹)
+            let budget = collegeType === 'government' ? 200000 : 1000000;
+
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        course: course,
+                        examType: exam,
+                        rank: rank,
+                        budget: budget,
+                        location: location,
+                        userLat: userLat,
+                        userLon: userLon,
+                        branch: branch || undefined,
+                        category: 'OPEN' // default; you can enhance later
+                    })
+                });
+
+                if (!response.ok) throw new Error('Recommendation failed');
+                const recommendations = await response.json();
+
+                // Store in sessionStorage and go to results page
+                sessionStorage.setItem('recommendations', JSON.stringify(recommendations));
+                window.location.href = 'results.html';
+            } catch (err) {
+                alert('Error: ' + err.message);
+                sumbitBtn.innerHTML = originalText;
+                sumbitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

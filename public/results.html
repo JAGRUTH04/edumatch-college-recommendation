@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatch | Top Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <div class="floating-books">
+        <span>📘</span><span>📕</span><span>📙</span><span>📗</span><span>📓</span>
+    </div>
+
+    <div class="container glass results-container">
+        <h1 class="title">Top Recommendations</h1>
+        <p class="subtitle">Based on your preferences, here are the best colleges for you</p>
+
+        <div id="cardsContainer" class="cards-grid">
+            <!-- Cards will be injected here -->
+        </div>
+
+        <div class="back-link">
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Back to search</a>
+        </div>
+    </div>
+
+    <script>
+        const recommendations = JSON.parse(sessionStorage.getItem('recommendations') || '[]');
+        const container = document.getElementById('cardsContainer');
+
+        if (recommendations.length === 0) {
+            container.innerHTML = '<p class="no-results">No colleges match your criteria. Try different inputs.</p>';
+        } else {
+            recommendations.forEach(col => {
+                const card = document.createElement('div');
+                card.className = 'college-card glass';
+                const distanceHtml = col.distanceKm ? `<p class="location" style="color:#10b981; font-weight:600;"><i class="fas fa-route"></i> ${col.distanceKm} km away</p>` : '';
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>${col.college}</h3>
+                        <span class="cutoff-badge">Expected Cutoff: ${col.cutoffRank.toLocaleString()}</span>
+                    </div>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> ${col.location}</p>
+                    ${distanceHtml}
+                    <p class="branch"><i class="fas fa-graduation-cap"></i> ${col.branch} – ${col.predictedSeat}</p>
+                    <div class="card-footer">
+                        <span class="package"><i class="fas fa-rupee-sign"></i> Avg. package: ${(col.average_package / 100000).toFixed(1)} L</span>
+                        <a href="details.html?id=${col.collegeId}" class="btn-details">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+
+</html>
